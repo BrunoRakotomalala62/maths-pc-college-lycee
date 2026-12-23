@@ -152,10 +152,17 @@ function renderDetail() {
       contentHTML(it.correction) + '</div></details>';
   }
   let bar = it.bareme ? `<div class="bar">Barème : ${esc(it.bareme)}</div>` : '';
+  let pdfHTML = '';
+  if (it.pdf) {
+    pdfHTML = `<a class="pdf-btn" href="${esc(it.pdf)}" target="_blank" rel="noopener" download>
+      <span class="pdf-ic">📄</span> ${esc(it.pdfLabel || 'Ouvrir le document PDF')}</a>
+      <p class="pdf-hint">Touchez le bouton : le PDF s'ouvre directement (aucune connexion externe nécessaire).</p>`;
+  }
   view.innerHTML = `
     <div class="detail ${s.red ? 'red-t' : ''}">
       <h2>${esc(it.titre)}</h2>
       <div class="meta">${esc(it.classe || '')}${it.duree ? ' · ' + esc(it.duree) : ''}${bar ? ' · ' + bar : ''}</div>
+      ${pdfHTML}
       ${it.contenu ? contentHTML(it.contenu) : ''}
       ${exoHTML}
       ${solHTML}

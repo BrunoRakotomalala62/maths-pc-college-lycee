@@ -82,6 +82,8 @@ const MATH_DATA = {
       {
         titre: "Statistiques",
         classe: "3e",
+        pdf: "fichiers/Cours_Statistiques_3e.pdf",
+        pdfLabel: "Cours complet : Statistiques (8 pages)",
         contenu: [
           { h3: "Indicateurs" },
           { formula: "Moyenne = Σ(nᵢ × xᵢ) / Σnᵢ" },

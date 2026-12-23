@@ -130,6 +130,16 @@ main { flex: 1; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); max
 }
 .red-t .sol summary { color: var(--red); }
 .bar { color: var(--muted); font-size: 0.75rem; }
+.pdf-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: linear-gradient(135deg, #FC3D32, #c2281e); color: #fff;
+  border-radius: 14px; padding: 16px 18px; margin: 0 0 6px;
+  font-size: 1rem; font-weight: 700; text-decoration: none; font-family: inherit;
+  box-shadow: var(--shadow); transition: transform 0.15s;
+}
+.pdf-btn:active { transform: scale(0.98); }
+.pdf-ic { font-size: 1.3rem; }
+.pdf-hint { color: var(--muted); font-size: 0.75rem; margin-bottom: 14px; }
 .empty-msg {
   background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
   padding: 28px 18px; text-align: center; color: var(--muted); font-size: 0.9rem;
