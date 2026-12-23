@@ -3,6 +3,17 @@ const MATH_DATA = {
   college: {
     lecons: [
       {
+        titre: "Nombres décimaux et fractions",
+        classe: "6e",
+        contenu: [
+          { h3: "Nombres décimaux" },
+          { p: "Un nombre décimal s'écrit avec une virgule : partie entière + partie décimale. Comparer : on compare d'abord les parties entières, puis les chiffres après la virgule." },
+          { h3: "Fractions" },
+          { formula: "a/b + c/b = (a+c)/b · a/b × c/d = ac/bd" },
+          { box: "Simplifier une fraction : diviser numérateur et dénominateur par leur PGCD. 12/18 = 2/3." }
+        ]
+      },
+      {
         titre: "Nombres relatifs : opérations",
         classe: "5e – 4e",
         contenu: [
@@ -89,6 +100,18 @@ const MATH_DATA = {
     ],
     exos: [
       {
+        titre: "Fractions : calculs simples",
+        classe: "6e",
+        exercice: "Calculer A = 1/4 + 3/8 et B = 2/3 × 9/10. Donner les résultats sous forme de fractions irréductibles.",
+        correction: "A = 2/8 + 3/8 = 5/8. B = 18/30 = 3/5."
+      },
+      {
+        titre: "Nombres relatifs : additions et soustractions",
+        classe: "5e",
+        exercice: "Calculer A = (−7) + (+12) et B = (+4) − (+9).",
+        correction: "A = +5 (signe du plus grand en valeur absolue). B = 4 − 9 = −5."
+      },
+      {
         titre: "Pythagore : calcul d'hypoténuse",
         classe: "4e",
         exercice: "ABC est rectangle en A, AB = 6 cm, AC = 8 cm. Calculer BC.",
@@ -114,6 +137,23 @@ const MATH_DATA = {
       }
     ],
     sujets: [
+      {
+        titre: "Devoir surveillé : décimaux et géométrie",
+        classe: "6e · 40 points",
+        exercice: "Devoir type — 1 heure.",
+        questions: [
+          "Calculer A = 12,5 + 3,75 et B = 4,2 × 0,05.",
+          "Simplifier les fractions 15/20 et 18/24.",
+          "Construire un triangle de côtés 3 cm, 4 cm et 5 cm : que remarque-t-on ?",
+          "Calculer le périmètre d'un rectangle de 7 cm sur 4,5 cm."
+        ],
+        correction: [
+          "A = 16,25 ; B = 0,21.",
+          "15/20 = 3/4 ; 18/24 = 3/4.",
+          "Le triangle est rectangle (3² + 4² = 5², réciproque de Pythagore).",
+          "P = 2 × (7 + 4,5) = 23 cm."
+        ]
+      },
       {
         titre: "Devoir surveillé : nombres et géométrie",
         classe: "3e · 60 points",
@@ -167,6 +207,16 @@ const MATH_DATA = {
   },
   lycee: {
     lecons: [
+      {
+        titre: "Fonctions de référence",
+        classe: "2nde",
+        contenu: [
+          { h3: "Fonctions usuelles" },
+          { list: ["x ↦ x² : parabole, paire", "x ↦ √x : définie sur [0 ; +∞]", "x ↦ 1/x : hyperbole, impaire, définie sur ℝ*", "x ↦ |x| : valeur absolue"] },
+          { h3: "Sens de variation" },
+          { p: "x² est décroissante sur ]−∞ ; 0] et croissante sur [0 ; +∞[ ; 1/x est décroissante sur chaque intervalle de son domaine." }
+        ]
+      },
       {
         titre: "Suites arithmétiques et géométriques",
         classe: "1re – Tle",
@@ -232,6 +282,12 @@ const MATH_DATA = {
       }
     ],
     exos: [
+      {
+        titre: "Fonctions de référence",
+        classe: "2nde",
+        exercice: "Soit f(x) = √(x + 3). Déterminer l'ensemble de définition puis calculer f(1) et f(13).",
+        correction: "Il faut x + 3 ≥ 0, donc x ≥ −3 : D = [−3 ; +∞[. f(1) = √4 = 2 ; f(13) = √16 = 4."
+      },
       {
         titre: "Suite géométrique : recherche de raison",
         classe: "1re",
