@@ -3,6 +3,26 @@ const PC_DATA = {
   college: {
     lecons: [
       {
+        titre: "Les états de la matière et l'eau",
+        classe: "6e",
+        contenu: [
+          { h3: "Trois états" },
+          { list: ["Solide : forme propre, volume fixe", "Liquide : prend la forme du récipient, volume fixe", "Gaz : occupe tout l'espace disponible"] },
+          { h3: "Changements d'état" },
+          { formula: "fusion (solide → liquide) · solidification · vaporisation · liquéfaction" },
+          { box: "L'eau pure fond à 0 °C et bout à 100 °C sous la pression atmosphérique normale. Ces changements se font sans variation de température." }
+        ]
+      },
+      {
+        titre: "Masse, volume et mesures",
+        classe: "5e",
+        contenu: [
+          { h3: "Grandeurs et unités" },
+          { list: ["Masse en kilogramme (kg), mesurée avec une balance", "Volume en litre (L) ou m³, mesuré avec une éprouvette graduée", "Température en degré Celsius (°C), mesurée avec un thermomètre"] },
+          { box: "Lire une éprouvette : placer l'œil au niveau du liquide et lire en bas du ménisque." }
+        ]
+      },
+      {
         titre: "Atomes et molécules",
         classe: "4e – 3e",
         contenu: [
@@ -64,6 +84,18 @@ const PC_DATA = {
     ],
     exos: [
       {
+        titre: "Changements d'état de l'eau",
+        classe: "6e",
+        exercice: "Nommer les changements d'état : (a) la glace devient eau liquide ; (b) l'eau d'une flaque disparaît au soleil ; (c) la buée sur un miroir froid.",
+        correction: "(a) fusion ; (b) vaporisation (évaporation) ; (c) liquéfaction de la vapeur d'eau."
+      },
+      {
+        titre: "Masse et volume",
+        classe: "5e",
+        exercice: "Une bouteille contient 1,5 L d'eau de masse 1,5 kg. Quelle est la masse d'un litre d'eau ? Et celle de 0,25 L ?",
+        correction: "1 L d'eau a une masse de 1 kg. Donc 0,25 L pèse 0,25 kg = 250 g."
+      },
+      {
         titre: "Loi d'Ohm",
         classe: "3e",
         exercice: "Un résistor de résistance R = 220 Ω est traversé par un courant I = 0,1 A. Calculer la tension U à ses bornes, puis la puissance P dissipée.",
@@ -89,6 +121,23 @@ const PC_DATA = {
       }
     ],
     sujets: [
+      {
+        titre: "Devoir surveillé : matière et électricité",
+        classe: "6e · 40 points",
+        exercice: "Devoir type — 1 heure.",
+        questions: [
+          "Citer les trois états de la matière et donner un exemple d'eau dans chaque état.",
+          "Compléter : glace → eau liquide (…), eau liquide → vapeur (…).",
+          "Citer les composants d'un circuit électrique simple et le rôle de la pile.",
+          "Dans un circuit en série, que devient l'intensité si on ajoute une deuxième lampe ?"
+        ],
+        correction: [
+          "Solide (glace), liquide (eau), gazeux (vapeur d'eau).",
+          "Fusion, puis vaporisation.",
+          "Générateur (pile : fournit l'énergie), fils, interrupteur, lampe.",
+          "L'intensité diminue : les résistances s'ajoutent en série."
+        ]
+      },
       {
         titre: "Devoir surveillé : électricité et chimie",
         classe: "3e · 40 points",
@@ -139,6 +188,16 @@ const PC_DATA = {
   },
   lycee: {
     lecons: [
+      {
+        titre: "Quantité de matière : la mole",
+        classe: "2nde",
+        contenu: [
+          { h3: "Définition" },
+          { p: "Une mole contient 6,02×10²³ entités (constante d'Avogadro N_A)." },
+          { formula: "n = m / M  (quantité en mol, masse en g, masse molaire en g/mol)" },
+          { box: "Exemple : n(H₂O) pour 18 g d'eau = 18/18 = 1 mol, soit environ 6×10²³ molécules." }
+        ]
+      },
       {
         titre: "Cinématique : mouvements",
         classe: "1re – Tle",
@@ -201,6 +260,12 @@ const PC_DATA = {
       }
     ],
     exos: [
+      {
+        titre: "Mole et masse molaire",
+        classe: "2nde",
+        exercice: "Calculer la quantité de matière contenue dans 9 g d'eau (M(H₂O) = 18 g/mol), puis dans 44 g de CO₂ (M = 44 g/mol).",
+        correction: "n(H₂O) = 9/18 = 0,5 mol. n(CO₂) = 44/44 = 1 mol."
+      },
       {
         titre: "Chute libre",
         classe: "Tle",
