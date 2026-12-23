@@ -91,6 +91,18 @@ const MATH_DATA = {
         ]
       },
       {
+        titre: "Probabilités",
+        classe: "3e",
+        pdf: "fichiers/Cours_Probabilites_3e.pdf",
+        pdfLabel: "Cours complet : Probabilités (4 pages)",
+        contenu: [
+          { h3: "Probabilité d'un événement" },
+          { formula: "P(E) = nombre de cas favorables / nombre de cas possibles" },
+          { list: ["0 ≤ P(E) ≤ 1 ; P(E) = 0 : événement impossible", "P(E) = 1 : événement certain", "P(E) + P(E barre) = 1"] },
+          { box: "Deux événements incompatibles : P(A ou B) = P(A) + P(B)." }
+        ]
+      },
+      {
         titre: "Vecteurs et translation",
         classe: "3e",
         contenu: [
