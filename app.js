@@ -158,11 +158,21 @@ function renderDetail() {
       <span class="pdf-ic">📄</span> ${esc(it.pdfLabel || 'Ouvrir le document PDF')}</a>
       <p class="pdf-hint">Touchez le bouton : le PDF s'ouvre directement (aucune connexion externe nécessaire).</p>`;
   }
+  let pagesHTML = '';
+  if (it.pagesDir && it.nbPages) {
+    let imgs = '';
+    for (let p = 1; p <= it.nbPages; p++) {
+      imgs += `<a href="${esc(it.pagesDir)}page-${p}.jpg" target="_blank" rel="noopener" title="Page ${p}">
+        <img src="${esc(it.pagesDir)}page-${p}.jpg" alt="Page ${p}" loading="lazy"></a>`;
+    }
+    pagesHTML = `<h3>Contenu du document — lisible directement</h3><div class="pdf-pages">${imgs}</div>`;
+  }
   view.innerHTML = `
     <div class="detail ${s.red ? 'red-t' : ''}">
       <h2>${esc(it.titre)}</h2>
       <div class="meta">${esc(it.classe || '')}${it.duree ? ' · ' + esc(it.duree) : ''}${bar ? ' · ' + bar : ''}</div>
       ${pdfHTML}
+      ${pagesHTML}
       ${it.contenu ? contentHTML(it.contenu) : ''}
       ${exoHTML}
       ${solHTML}

@@ -84,6 +84,8 @@ const MATH_DATA = {
         classe: "3e",
         pdf: "fichiers/Cours_Statistiques_3e.pdf",
         pdfLabel: "Cours complet : Statistiques (8 pages)",
+        pagesDir: "fichiers/stat-pages/",
+        nbPages: 8,
         contenu: [
           { h3: "Indicateurs" },
           { formula: "Moyenne = Σ(nᵢ × xᵢ) / Σnᵢ" },
@@ -95,6 +97,8 @@ const MATH_DATA = {
         classe: "3e",
         pdf: "fichiers/Cours_Probabilites_3e.pdf",
         pdfLabel: "Cours complet : Probabilités (4 pages)",
+        pagesDir: "fichiers/proba-pages/",
+        nbPages: 4,
         contenu: [
           { h3: "Probabilité d'un événement" },
           { formula: "P(E) = nombre de cas favorables / nombre de cas possibles" },

@@ -140,6 +140,13 @@ main { flex: 1; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); max
 .pdf-btn:active { transform: scale(0.98); }
 .pdf-ic { font-size: 1.3rem; }
 .pdf-hint { color: var(--muted); font-size: 0.75rem; margin-bottom: 14px; }
+.pdf-pages { display: flex; flex-direction: column; gap: 14px; margin: 10px 0 6px; }
+.pdf-pages a { display: block; }
+.pdf-pages img {
+  width: 100%; height: auto; display: block;
+  border-radius: 10px; border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
 .empty-msg {
   background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
   padding: 28px 18px; text-align: center; color: var(--muted); font-size: 0.9rem;
