@@ -130,6 +130,10 @@ main { flex: 1; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); max
 }
 .red-t .sol summary { color: var(--red); }
 .bar { color: var(--muted); font-size: 0.75rem; }
+.empty-msg {
+  background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
+  padding: 28px 18px; text-align: center; color: var(--muted); font-size: 0.9rem;
+}
 
 footer {
   border-top: 1px solid var(--border); background: var(--bg-soft);

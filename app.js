@@ -3,7 +3,7 @@ const $ = sel => document.querySelector(sel);
 const view = $('#view');
 const backBtn = $('#backBtn');
 
-const state = { subject: null, cat: null, level: 'college', item: null };
+const state = { subject: null, cat: null, classe: '3e', item: null };
 
 const SUBJECTS = {
   math: { name: 'MATHÉMATIQUES', data: 'MATH_DATA', cls: 'math', red: false },
@@ -15,6 +15,10 @@ const CATS = [
   { id: 'sujets', label: 'Sujets types', icon: '📑', desc: 'Devoirs surveillés' },
   { id: 'bepc', label: 'Sujets BEPC', icon: '🎓', desc: '3e — collège' },
   { id: 'bacc', label: 'Sujets Bacc', icon: '🎓', desc: 'Terminale — lycée' }
+];
+const CLASSES = [
+  { id: '6e', label: '6e' }, { id: '5e', label: '5e' }, { id: '4e', label: '4e' }, { id: '3e', label: '3e' },
+  { id: '2nde', label: '2nde' }, { id: '1re', label: '1re' }, { id: 'Tle', label: 'Terminale' }
 ];
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -88,42 +92,53 @@ function renderCat() {
 function levelForCat() {
   if (state.cat === 'bepc') return 'college';
   if (state.cat === 'bacc') return 'lycee';
-  return state.level;
+  return null;
+}
+
+function classMatches(it, cls) {
+  const c = it.classe || '';
+  if (Array.isArray(it.niveaux)) return it.niveaux.includes(cls);
+  return c.includes(cls);
 }
 
 function renderList() {
   const s = SUBJECTS[state.subject];
-  const data = window[s.data][levelForCat()][state.cat];
   backBtn.classList.remove('hidden');
   const labels = { lecons: 'Leçons', exos: 'Exercices', sujets: 'Sujets types', bepc: 'Sujets BEPC', bacc: 'Sujets Bacc' };
-  let levelSeg = '';
-  if (!['bepc', 'bacc'].includes(state.cat)) {
-    levelSeg = `<div class="segbar ${s.red ? 'red' : ''}">
-      <button class="seg ${state.level === 'college' ? 'active' : ''}" data-l="college">Collège (6e–3e)</button>
-      <button class="seg ${state.level === 'lycee' ? 'active' : ''}" data-l="lycee">Lycée (2nde–Tle)</button>
-    </div>`;
+
+  let data, header = '';
+  const lvl = levelForCat();
+  if (lvl) {
+    data = window[s.data][lvl][state.cat];
+    header = `<div class="page-sub">${state.cat === 'bepc' ? 'Troisième — BEPC' : 'Terminale — Baccalauréat'}</div>`;
+  } else {
+    const merged = [...window[s.data].college[state.cat], ...window[s.data].lycee[state.cat]];
+    data = merged.filter(it => classMatches(it, state.classe));
+    header = `<div class="segbar ${s.red ? 'red' : ''}">` +
+      CLASSES.map(c => `<button class="seg ${state.classe === c.id ? 'active' : ''}" data-l="${c.id}">${c.label}</button>`).join('') +
+      `</div><div class="page-sub">Contenus de la ${state.classe === 'Tle' ? 'Terminale' : 'classe de ' + state.classe}</div>`;
   }
-  const sub = state.cat === 'bepc' ? 'Troisième — BEPC' : state.cat === 'bacc' ? 'Terminale — Baccalauréat' : '';
+
   view.innerHTML = `
     <div class="page-title">${s.name} · ${labels[state.cat]}</div>
-    <div class="page-sub">${sub || (state.level === 'college' ? 'Niveau collège' : 'Niveau lycée')}</div>
-    ${levelSeg}
+    ${header}
     <div class="list">
-      ${data.map((it, i) => `
+      ${data.length ? data.map((it, i) => `
         <button class="item ${s.cls}-b" data-i="${i}">
           <div><div class="t">${esc(it.titre)}</div><div class="c">${esc(it.classe || '')}</div></div>
           <span class="arrow">›</span>
-        </button>`).join('')}
+        </button>`).join('') : `<div class="empty-msg">Aucun contenu en ${state.classe} pour l'instant — choisissez une autre classe ci-dessus.</div>`}
     </div>`;
   view.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => {
-    state.level = b.dataset.l; renderList();
+    state.classe = b.dataset.l; renderList();
   }));
   view.querySelectorAll('.item').forEach(b => b.addEventListener('click', () => { state.item = +b.dataset.i; renderDetail(); }));
+  state.currentList = data;
 }
 
 function renderDetail() {
   const s = SUBJECTS[state.subject];
-  const it = window[s.data][levelForCat()][state.cat][state.item];
+  const it = state.currentList[state.item];
   let exoHTML = '';
   if (it.exercice) {
     exoHTML = '<h3>Exercice</h3>' + contentHTML(it.exercice);
