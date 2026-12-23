@@ -6,8 +6,8 @@ const backBtn = $('#backBtn');
 const state = { subject: null, cat: null, classe: '3e', item: null };
 
 const SUBJECTS = {
-  math: { name: 'MATHÉMATIQUES', data: 'MATH_DATA', cls: 'math', red: false },
-  pc: { name: 'PHYSIQUE-CHIMIE', data: 'PC_DATA', cls: 'pc', red: true }
+  math: { name: 'MATHÉMATIQUES', data: MATH_DATA, cls: 'math', red: false },
+  pc: { name: 'PHYSIQUE-CHIMIE', data: PC_DATA, cls: 'pc', red: true }
 };
 const CATS = [
   { id: 'lecons', label: 'Leçons', icon: '📘', desc: 'Cours et formules' },
@@ -109,10 +109,10 @@ function renderList() {
   let data, header = '';
   const lvl = levelForCat();
   if (lvl) {
-    data = window[s.data][lvl][state.cat];
+    data = s.data[lvl][state.cat];
     header = `<div class="page-sub">${state.cat === 'bepc' ? 'Troisième — BEPC' : 'Terminale — Baccalauréat'}</div>`;
   } else {
-    const merged = [...window[s.data].college[state.cat], ...window[s.data].lycee[state.cat]];
+    const merged = [...s.data.college[state.cat], ...s.data.lycee[state.cat]];
     data = merged.filter(it => classMatches(it, state.classe));
     header = `<div class="segbar ${s.red ? 'red' : ''}">` +
       CLASSES.map(c => `<button class="seg ${state.classe === c.id ? 'active' : ''}" data-l="${c.id}">${c.label}</button>`).join('') +
