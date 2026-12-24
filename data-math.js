@@ -80,6 +80,18 @@ const MATH_DATA = {
         ]
       },
       {
+        titre: "Algèbre (cours complet)",
+        classe: "3e",
+        pdf: "fichiers/Cours_Algebre_3e.pdf",
+        pdfLabel: "Cours complet : Algèbre (20 pages)",
+        pagesDir: "fichiers/algebre-pages/",
+        nbPages: 20,
+        contenu: [
+          { h3: "Points clés" },
+          { list: ["Calcul sur les nombres rationnels", "Développement, factorisation, identités remarquables", "Équations et inéquations du premier degré", "Systèmes de deux équations", "Racines carrées et puissances"] }
+        ]
+      },
+      {
         titre: "Statistiques",
         classe: "3e",
         pdf: "fichiers/Cours_Statistiques_3e.pdf",
