@@ -25,7 +25,7 @@ const MATH_DATA = {
         ]
       },
       {
-        titre: "Nombres & Opérations (cours complet)",
+        titre: "Nombres & Opérations",
         classe: "3e",
         pdf: "fichiers/Cours_Nombres_Operations_3e.pdf",
         pdfLabel: "Cours complet : Nombres & Opérations (10 pages)",
@@ -37,7 +37,7 @@ const MATH_DATA = {
         ]
       },
       {
-        titre: "Algèbre (cours complet)",
+        titre: "Algèbre",
         classe: "3e",
         pdf: "fichiers/Cours_Algebre_3e.pdf",
         pdfLabel: "Cours complet : Algèbre (20 pages)",
