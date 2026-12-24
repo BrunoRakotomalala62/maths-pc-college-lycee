@@ -25,61 +25,6 @@ const MATH_DATA = {
         ]
       },
       {
-        titre: "Théorème de Pythagore",
-        classe: "4e – 3e",
-        contenu: [
-          { p: "Dans un triangle ABC rectangle en A :" },
-          { formula: "BC² = AB² + AC²" },
-          { h3: "Réciproque" },
-          { p: "Si BC² = AB² + AC², alors le triangle est rectangle en A." },
-          { h3: "Méthode" },
-          { list: ["Identifier l'hypoténuse (côté opposé à l'angle droit)", "Écrire le théorème", "Remplacer, calculer, conclure"] }
-        ]
-      },
-      {
-        titre: "Théorème de Thalès",
-        classe: "3e",
-        contenu: [
-          { p: "Si (MN) // (BC) avec M ∈ (AB) et N ∈ (AC) :" },
-          { formula: "AM / AB = AN / AC = MN / BC" },
-          { h3: "Réciproque" },
-          { p: "Si AM/AB = AN/AC et si les points sont bien rangés, alors (MN) // (BC)." },
-          { box: "Application typique BEPC : calculer une longueur inconnue dans une configuration triangle ou papillon." }
-        ]
-      },
-      {
-        titre: "Équations du premier degré",
-        classe: "3e",
-        contenu: [
-          { p: "Résoudre ax + b = 0 revient à isoler x :" },
-          { formula: "ax + b = 0 ⟺ x = −b / a  (a ≠ 0)" },
-          { list: ["On regroupe les x d'un côté, les nombres de l'autre", "On divise par le coefficient de x", "On vérifie en remplaçant"] },
-          { h3: "Système 2×2" },
-          { p: "Méthodes : substitution ou combinaison linéaire (addition)." }
-        ]
-      },
-      {
-        titre: "Développement et factorisation",
-        classe: "3e – 2nde",
-        contenu: [
-          { h3: "Identités remarquables" },
-          { formula: "(a+b)² = a² + 2ab + b² · (a−b)² = a² − 2ab + b² · (a+b)(a−b) = a² − b²" },
-          { h3: "Factoriser" },
-          { p: "Chercher un facteur commun k(a+b), puis essayer les identités remarquables." },
-          { box: "Exemple : x² − 9 = (x−3)(x+3) ; 4x² + 4x + 1 = (2x+1)²" }
-        ]
-      },
-      {
-        titre: "Trigonométrie dans le triangle rectangle",
-        classe: "3e",
-        contenu: [
-          { formula: "cos θ = adjacent / hypoténuse · sin θ = opposé / hypoténuse · tan θ = opposé / adjacent" },
-          { box: "Moyen mnémotechnique : SOH-CAH-TOA." },
-          { p: "Valeurs remarquables : sin 30° = 1/2 ; cos 60° = 1/2 ; tan 45° = 1." },
-          { formula: "sin² θ + cos² θ = 1" }
-        ]
-      },
-      {
         titre: "Nombres & Opérations (cours complet)",
         classe: "3e",
         pdf: "fichiers/Cours_Nombres_Operations_3e.pdf",
