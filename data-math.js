@@ -92,6 +92,18 @@ const MATH_DATA = {
         ]
       },
       {
+        titre: "Géométrie & Mesure",
+        classe: "3e",
+        pdf: "fichiers/Cours_Geometrie_Mesure_3e.pdf",
+        pdfLabel: "Cours complet : Géométrie & Mesure (14 pages)",
+        pagesDir: "fichiers/geo-pages/",
+        nbPages: 14,
+        contenu: [
+          { h3: "Points clés" },
+          { list: ["Droites remarquables du triangle", "Théorèmes de Pythagore et Thalès", "Angles inscrits et polygones réguliers", "Aires et volumes des solides usuels", "Repères et coordonnées"] }
+        ]
+      },
+      {
         titre: "Statistiques",
         classe: "3e",
         pdf: "fichiers/Cours_Statistiques_3e.pdf",
