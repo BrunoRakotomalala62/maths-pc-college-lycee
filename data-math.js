@@ -80,6 +80,18 @@ const MATH_DATA = {
         ]
       },
       {
+        titre: "Nombres & Opérations (cours complet)",
+        classe: "3e",
+        pdf: "fichiers/Cours_Nombres_Operations_3e.pdf",
+        pdfLabel: "Cours complet : Nombres & Opérations (10 pages)",
+        pagesDir: "fichiers/nombres-pages/",
+        nbPages: 10,
+        contenu: [
+          { h3: "Points clés" },
+          { list: ["Ensembles de nombres et écriture décimale", "Opérations sur les nombres rationnels", "Puissances et racines carrées", "Nombres premiers, PGCD et PPCM", "Ordre de grandeur et encadrement"] }
+        ]
+      },
+      {
         titre: "Algèbre (cours complet)",
         classe: "3e",
         pdf: "fichiers/Cours_Algebre_3e.pdf",
