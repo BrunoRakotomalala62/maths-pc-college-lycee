@@ -10,6 +10,7 @@
 <body>
 
 <header>
+  <button id="menuBtn" class="menu-btn" aria-label="Ouvrir le menu">☰</button>
   <div class="logo-wrap">
     <svg class="logo" viewBox="0 0 64 64" aria-label="Emblème Madagascar">
       <rect x="3" y="7" width="58" height="50" rx="6" fill="#ffffff" stroke="#cfd4dd" stroke-width="2"/>
@@ -25,6 +26,15 @@
   </div>
   <button id="backBtn" class="back hidden">← Retour</button>
 </header>
+
+<div id="overlay" class="overlay hidden"></div>
+<nav id="drawer" class="drawer" aria-label="Menu principal">
+  <div class="drawer-head">
+    <b>MENU</b>
+    <button id="closeMenu" class="close-menu" aria-label="Fermer le menu">✕</button>
+  </div>
+  <div class="drawer-cats" id="drawerCats"></div>
+</nav>
 
 <main id="view"></main>
 

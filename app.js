@@ -2,6 +2,9 @@
 const $ = sel => document.querySelector(sel);
 const view = $('#view');
 const backBtn = $('#backBtn');
+const drawer = $('#drawer');
+const overlay = $('#overlay');
+const drawerCats = $('#drawerCats');
 
 const state = { subject: null, cat: null, classe: '3e', item: null };
 
@@ -51,27 +54,39 @@ function renderHome() {
         <h3>PHYSIQUE-CHIMIE</h3>
         <p>Atome · Circuits · Forces · Mouvements · Chimie organique · Acides-bases</p>
       </button>
-    </div>
-    <div class="cats">
-      ${CATS.map(c => `
-        <button class="cat" data-cat="${c.id}">
-          <div class="ic">${c.icon}</div><b>${c.label}</b><small>${c.desc}</small>
-        </button>`).join('')}
     </div>`;
   view.querySelectorAll('.subject-card').forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.s; renderCat(); }));
-  view.querySelectorAll('.cat').forEach(b => b.addEventListener('click', () => {
-    const cat = CATS.find(c => c.id === b.dataset.cat);
-    view.innerHTML = `<div class="page-title">Quel contenu pour « ${cat.label} » ?</div>
-      <div class="page-sub">Choisissez la matière.</div>
-      <div class="subjects">${Object.entries(SUBJECTS).map(([k, s]) => `
-        <button class="subject-card ${s.cls}" data-s="${k}">
-          <div class="icon">${k === 'math' ? '📐' : '⚛️'}</div>
-          <h3>${s.name}</h3><p>${cat.label} — ${cat.desc}</p>
-        </button>`).join('')}
-      </div>`;
-    view.querySelectorAll('.subject-card').forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.s; state.cat = cat.id; renderList(); }));
-  }));
 }
+
+/* ===== Menu hamburger ===== */
+function openDrawer() { drawer.classList.add('open'); overlay.classList.remove('hidden'); }
+function closeDrawer() { drawer.classList.remove('open'); overlay.classList.add('hidden'); }
+
+drawerCats.innerHTML = CATS.map(c => `
+  <button class="cat drawer-cat" data-cat="${c.id}">
+    <div class="ic">${c.icon}</div>
+    <div class="txt"><b>${c.label}</b><small>${c.desc}</small></div>
+  </button>`).join('');
+
+drawerCats.querySelectorAll('.drawer-cat').forEach(b => b.addEventListener('click', () => {
+  const cat = CATS.find(c => c.id === b.dataset.cat);
+  closeDrawer();
+  state.item = null;
+  backBtn.classList.remove('hidden');
+  view.innerHTML = `<div class="page-title">Quel contenu pour « ${cat.label} » ?</div>
+    <div class="page-sub">Choisissez la matière.</div>
+    <div class="subjects">${Object.entries(SUBJECTS).map(([k, s]) => `
+      <button class="subject-card ${s.cls}" data-s="${k}">
+        <div class="icon">${k === 'math' ? '📐' : '⚛️'}</div>
+        <h3>${s.name}</h3><p>${cat.label} — ${cat.desc}</p>
+      </button>`).join('')}
+    </div>`;
+  view.querySelectorAll('.subject-card').forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.s; state.cat = cat.id; renderList(); }));
+}));
+
+$('#menuBtn').addEventListener('click', openDrawer);
+$('#closeMenu').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
 
 function renderCat() {
   const s = SUBJECTS[state.subject];
@@ -181,7 +196,7 @@ function renderDetail() {
 
 backBtn.addEventListener('click', () => {
   if (state.item !== null) { state.item = null; renderList(); }
-  else if (state.cat) { renderCat(); }
+  else if (state.cat && state.subject) { renderCat(); }
   else { renderHome(); }
 });
 
