@@ -88,6 +88,7 @@ body.menu-open { overflow: hidden; }
 .drawer-cat:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
 main { flex: 1; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); max-width: 860px; margin: 0 auto; width: 100%; }
+main.lesson-view { max-width: 960px; }
 
 /* Accueil */
 .home-intro { text-align: center; margin-bottom: 22px; }
@@ -188,12 +189,23 @@ main { flex: 1; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); max
 .pdf-btn:active { transform: scale(0.98); }
 .pdf-ic { font-size: 1.3rem; }
 .pdf-hint { color: var(--muted); font-size: 0.75rem; margin-bottom: 14px; }
-.pdf-pages { display: flex; flex-direction: column; gap: 14px; margin: 10px 0 6px; }
-.pdf-pages a { display: block; }
-.pdf-pages img {
-  width: 100%; height: auto; display: block;
-  border-radius: 10px; border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+.pdf-viewer { margin: 18px -20px 6px; }
+.pdf-viewer > h3 { margin: 0 20px 10px; }
+.pdf-pages { display: flex; flex-direction: column; gap: 18px; }
+.pdf-page { min-width: 0; margin: 0; }
+.pdf-page-label { margin: 0 12px 6px; color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+.pdf-page a { display: block; width: 100%; }
+.pdf-page a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+.pdf-page-frame { display: block; width: 100%; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
+.pdf-page-frame img { display: block; width: 100%; height: auto; max-width: none; }
+.pdf-page-frame.cropped { position: relative; }
+.pdf-page-frame.cropped::before { content: ""; display: block; padding-top: var(--page-padding); }
+.pdf-page-frame.cropped img {
+  position: absolute; left: var(--page-left); top: var(--page-top);
+  width: var(--page-width); height: var(--page-height);
+}
+@media (max-width: 720px) {
+  .detail.lesson-detail { margin-inline: -16px; border-left: 0; border-right: 0; border-radius: 0; }
 }
 .empty-msg {
   background: var(--card); border: 1px dashed var(--border); border-radius: 14px;

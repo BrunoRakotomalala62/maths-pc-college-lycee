@@ -31,6 +31,13 @@ const MATH_DATA = {
         pdfLabel: "Cours complet : Nombres & Opérations (10 pages)",
         pagesDir: "fichiers/nombres-pages/",
         nbPages: 10,
+        pageSize: [910, 1287],
+        // [x, y, largeur, hauteur] : seules les marges blanches des scans sont masquées.
+        pageCrops: [
+          [84, 0, 742, 1287], [112, 190, 686, 908], [130, 166, 650, 956],
+          [100, 206, 712, 874], [124, 178, 662, 932], [112, 190, 686, 908],
+          [124, 178, 662, 932], [112, 190, 686, 908], [124, 178, 662, 932], [124, 178, 662, 932]
+        ],
         contenu: [
           { h3: "Points clés" },
           { list: ["Ensembles de nombres et écriture décimale", "Opérations sur les nombres rationnels", "Puissances et racines carrées", "Nombres premiers, PGCD et PPCM", "Ordre de grandeur et encadrement"] }
@@ -43,6 +50,8 @@ const MATH_DATA = {
         pdfLabel: "Cours complet : Algèbre (20 pages)",
         pagesDir: "fichiers/algebre-pages/",
         nbPages: 20,
+        pageSize: [910, 1287],
+        pageCrop: [16, 0, 878, 1287],
         contenu: [
           { h3: "Points clés" },
           { list: ["Calcul sur les nombres rationnels", "Développement, factorisation, identités remarquables", "Équations et inéquations du premier degré", "Systèmes de deux équations", "Racines carrées et puissances"] }
@@ -55,6 +64,7 @@ const MATH_DATA = {
         pdfLabel: "Cours complet : Géométrie & Mesure (14 pages)",
         pagesDir: "fichiers/geo-pages/",
         nbPages: 14,
+        pageSize: [848, 1264],
         contenu: [
           { h3: "Points clés" },
           { list: ["Droites remarquables du triangle", "Théorèmes de Pythagore et Thalès", "Angles inscrits et polygones réguliers", "Aires et volumes des solides usuels", "Repères et coordonnées"] }
@@ -67,6 +77,8 @@ const MATH_DATA = {
         pdfLabel: "Cours complet : Statistiques (8 pages)",
         pagesDir: "fichiers/stat-pages/",
         nbPages: 8,
+        pageSize: [910, 1287],
+        pageCrop: [16, 0, 878, 1287],
         contenu: [
           { h3: "Indicateurs" },
           { formula: "Moyenne = Σ(nᵢ × xᵢ) / Σnᵢ" },
@@ -80,6 +92,7 @@ const MATH_DATA = {
         pdfLabel: "Cours complet : Probabilités (4 pages)",
         pagesDir: "fichiers/proba-pages/",
         nbPages: 4,
+        pageSize: [622, 927],
         contenu: [
           { h3: "Probabilité d'un événement" },
           { formula: "P(E) = nombre de cas favorables / nombre de cas possibles" },

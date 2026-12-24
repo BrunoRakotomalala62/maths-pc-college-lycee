@@ -38,6 +38,7 @@ function contentHTML(c) {
 }
 
 function renderHome() {
+  view.classList.remove('lesson-view');
   state.subject = null; state.cat = null; state.item = null;
   backBtn.classList.add('hidden');
   view.innerHTML = `
@@ -94,6 +95,7 @@ drawerCats.innerHTML = CATS.map(c => `
 drawerCats.querySelectorAll('.drawer-cat').forEach(b => b.addEventListener('click', () => {
   const cat = CATS.find(c => c.id === b.dataset.cat);
   closeDrawer();
+  view.classList.remove('lesson-view');
   state.subject = null; state.cat = null; state.item = null;
   backBtn.classList.remove('hidden');
   view.innerHTML = `<div class="page-title" tabindex="-1">Quel contenu pour « ${cat.label} » ?</div>
@@ -133,6 +135,7 @@ document.addEventListener('keydown', event => {
 });
 
 function renderCat() {
+  view.classList.remove('lesson-view');
   const s = SUBJECTS[state.subject];
   state.cat = null; state.item = null;
   backBtn.classList.remove('hidden');
@@ -161,6 +164,7 @@ function classMatches(it, cls) {
 }
 
 function renderList() {
+  view.classList.remove('lesson-view');
   const s = SUBJECTS[state.subject];
   backBtn.classList.remove('hidden');
   const labels = { lecons: 'Leçons', exos: 'Exercices', sujets: 'Sujets types', bepc: 'Sujets BEPC', bacc: 'Sujets Bacc' };
@@ -195,9 +199,35 @@ function renderList() {
   state.currentList = data;
 }
 
+function pageFrame(it, p) {
+  const src = `${it.pagesDir}page-${p}.jpg`;
+  const size = it.pageSize;
+  const crop = Array.isArray(it.pageCrops) ? it.pageCrops[p - 1] : it.pageCrop;
+  let frameClass = 'pdf-page-frame', frameStyle = '', dimensions = '';
+  if (Array.isArray(size) && size.length === 2) {
+    dimensions = ` width="${size[0]}" height="${size[1]}"`;
+    if (Array.isArray(crop) && crop.length === 4) {
+      const [width, height] = size;
+      const [x, y, w, h] = crop;
+      if (w > 0 && h > 0 && x >= 0 && y >= 0 && x + w <= width && y + h <= height) {
+        frameClass += ' cropped';
+        frameStyle = ` style="--page-padding:${h / w * 100}%;--page-width:${width / w * 100}%;--page-height:${height / h * 100}%;--page-left:${-x / w * 100}%;--page-top:${-y / h * 100}%;"`;
+      }
+    }
+  }
+  return `<figure class="pdf-page">
+    <figcaption class="pdf-page-label">Page ${p} / ${it.nbPages}</figcaption>
+    <a href="${esc(src)}" target="_blank" rel="noopener" title="Ouvrir la page ${p} en taille réelle" aria-label="Ouvrir la page ${p} sur ${it.nbPages} en taille réelle">
+      <span class="${frameClass}"${frameStyle}><img src="${esc(src)}" alt="Page ${p} sur ${it.nbPages}"${dimensions} loading="${p === 1 ? 'eager' : 'lazy'}" decoding="async"></span>
+    </a>
+  </figure>`;
+}
+
 function renderDetail() {
   const s = SUBJECTS[state.subject];
   const it = state.currentList[state.item];
+  const isLesson = state.cat === 'lecons';
+  view.classList.toggle('lesson-view', isLesson);
   let exoHTML = '';
   if (it.exercice) {
     exoHTML = '<h3>Exercice</h3>' + contentHTML(it.exercice);
@@ -220,14 +250,14 @@ function renderDetail() {
   let pagesHTML = '';
   if (it.pagesDir && it.nbPages) {
     let imgs = '';
-    for (let p = 1; p <= it.nbPages; p++) {
-      imgs += `<a href="${esc(it.pagesDir)}page-${p}.jpg" target="_blank" rel="noopener" title="Page ${p}">
-        <img src="${esc(it.pagesDir)}page-${p}.jpg" alt="Page ${p}" loading="lazy"></a>`;
-    }
-    pagesHTML = `<h3>Contenu du document — lisible directement</h3><div class="pdf-pages">${imgs}</div>`;
+    for (let p = 1; p <= it.nbPages; p++) imgs += pageFrame(it, p);
+    pagesHTML = `<section class="pdf-viewer" aria-labelledby="pdf-pages-title">
+      <h3 id="pdf-pages-title">Contenu du document — lisible directement</h3>
+      <div class="pdf-pages">${imgs}</div>
+    </section>`;
   }
   view.innerHTML = `
-    <div class="detail ${s.red ? 'red-t' : ''}">
+    <div class="detail ${s.red ? 'red-t' : ''}${isLesson ? ' lesson-detail' : ''}">
       <h2>${esc(it.titre)}</h2>
       <div class="meta">${esc(it.classe || '')}${it.duree ? ' · ' + esc(it.duree) : ''}${bar ? ' · ' + bar : ''}</div>
       ${pdfHTML}
