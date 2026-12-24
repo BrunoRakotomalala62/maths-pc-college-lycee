@@ -5,6 +5,8 @@ const backBtn = $('#backBtn');
 const drawer = $('#drawer');
 const overlay = $('#overlay');
 const drawerCats = $('#drawerCats');
+const menuBtn = $('#menuBtn');
+const closeMenu = $('#closeMenu');
 
 const state = { subject: null, cat: null, classe: '3e', item: null };
 
@@ -59,21 +61,42 @@ function renderHome() {
 }
 
 /* ===== Menu hamburger ===== */
-function openDrawer() { drawer.classList.add('open'); overlay.classList.remove('hidden'); }
-function closeDrawer() { drawer.classList.remove('open'); overlay.classList.add('hidden'); }
+function openDrawer() {
+  if (drawer.classList.contains('open')) return;
+  drawer.inert = false;
+  drawer.setAttribute('aria-hidden', 'false');
+  drawer.classList.add('open');
+  overlay.classList.remove('hidden');
+  document.body.classList.add('menu-open');
+  menuBtn.setAttribute('aria-expanded', 'true');
+  menuBtn.setAttribute('aria-label', 'Fermer le menu');
+  closeMenu.focus();
+}
+
+function closeDrawer(restoreFocus = true) {
+  if (!drawer.classList.contains('open')) return;
+  if (restoreFocus) menuBtn.focus();
+  drawer.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
+  overlay.classList.add('hidden');
+  document.body.classList.remove('menu-open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+}
 
 drawerCats.innerHTML = CATS.map(c => `
-  <button class="cat drawer-cat" data-cat="${c.id}">
-    <div class="ic">${c.icon}</div>
+  <button class="cat drawer-cat" type="button" data-cat="${c.id}">
+    <div class="ic" aria-hidden="true">${c.icon}</div>
     <div class="txt"><b>${c.label}</b><small>${c.desc}</small></div>
   </button>`).join('');
 
 drawerCats.querySelectorAll('.drawer-cat').forEach(b => b.addEventListener('click', () => {
   const cat = CATS.find(c => c.id === b.dataset.cat);
   closeDrawer();
-  state.item = null;
+  state.subject = null; state.cat = null; state.item = null;
   backBtn.classList.remove('hidden');
-  view.innerHTML = `<div class="page-title">Quel contenu pour « ${cat.label} » ?</div>
+  view.innerHTML = `<div class="page-title" tabindex="-1">Quel contenu pour « ${cat.label} » ?</div>
     <div class="page-sub">Choisissez la matière.</div>
     <div class="subjects">${Object.entries(SUBJECTS).map(([k, s]) => `
       <button class="subject-card ${s.cls}" data-s="${k}">
@@ -82,11 +105,32 @@ drawerCats.querySelectorAll('.drawer-cat').forEach(b => b.addEventListener('clic
       </button>`).join('')}
     </div>`;
   view.querySelectorAll('.subject-card').forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.s; state.cat = cat.id; renderList(); }));
+  view.querySelector('.page-title').focus();
 }));
 
-$('#menuBtn').addEventListener('click', openDrawer);
-$('#closeMenu').addEventListener('click', closeDrawer);
-overlay.addEventListener('click', closeDrawer);
+menuBtn.addEventListener('click', () => {
+  if (drawer.classList.contains('open')) closeDrawer();
+  else openDrawer();
+});
+closeMenu.addEventListener('click', () => closeDrawer());
+overlay.addEventListener('click', () => closeDrawer());
+
+document.addEventListener('keydown', event => {
+  if (!drawer.classList.contains('open')) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeDrawer();
+  } else if (event.key === 'Tab') {
+    const buttons = drawer.querySelectorAll('button');
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  }
+});
 
 function renderCat() {
   const s = SUBJECTS[state.subject];
