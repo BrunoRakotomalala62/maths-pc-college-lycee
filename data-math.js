@@ -86,15 +86,6 @@ const MATH_DATA = {
           { list: ["0 ≤ P(E) ≤ 1 ; P(E) = 0 : événement impossible", "P(E) = 1 : événement certain", "P(E) + P(E barre) = 1"] },
           { box: "Deux événements incompatibles : P(A ou B) = P(A) + P(B)." }
         ]
-      },
-      {
-        titre: "Vecteurs et translation",
-        classe: "3e",
-        contenu: [
-          { p: "Un vecteur est défini par sa direction, son sens et sa norme (longueur)." },
-          { formula: "Vecteur AB→ : coordonnées (x_B − x_A ; y_B − y_A)" },
-          { box: "Deux vecteurs égaux ont mêmes coordonnées : AB→ = CD→ caractérise le parallélogramme ABDC." }
-        ]
       }
     ],
     exos: [
